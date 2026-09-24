@@ -8,17 +8,15 @@ import { useLanguage } from "@/i18n/LanguageContext";
 const projectMeta = [
   {
     number: "01",
-    tags: ["NestJS", "React", "TypeORM", "PostgreSQL"],
-    image: "/images/work/portfolio.png",
-    liveHref: "#",
-    sourceHref: "https://github.com/ryandev777",
+    tags: ["Next.js", "Prisma", "PostgreSQL", "Tailwind CSS"],
+    image: "/images/work/floriamo.png",
+    liveHref: "https://floreia-lp.vercel.app/",
   },
   {
     number: "02",
     tags: ["React", "Next.js", "IndexedDB", "LaTeX"],
     image: "/images/work/resume-templates.png",
     liveHref: "https://resume-template-beryl.vercel.app/",
-    sourceHref: "https://github.com/ryandev777",
   },
 ];
 
@@ -221,18 +219,6 @@ export function Work() {
                       >
                         <span>{translations.work.liveDemo}</span>
                         <span className="text-sm transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">↗</span>
-                      </a>
-                    </div>
-
-                    <div className="group relative w-fit">
-                      <a
-                        href={meta.sourceHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="work-project-link work-project-link--secondary group relative z-10 flex items-center gap-3 border px-6 py-3.5 text-sm font-medium tracking-wide transition-all duration-300"
-                      >
-                        <span>{translations.work.sourceCode}</span>
-                        <span className="text-xs opacity-60 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </div>
