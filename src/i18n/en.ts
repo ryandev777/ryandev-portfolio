@@ -21,6 +21,7 @@ export const EN = {
 
     viewWork: 'View my work',
     contact: 'Contact me',
+    downloadCv: 'Download CV',
   },
 
   about: {
@@ -72,7 +73,6 @@ export const EN = {
     viewAll: 'View all projects',
 
     liveDemo: 'Live demo',
-    sourceCode: 'Source code',
 
     moreProjects: 'More projects coming soon',
 
@@ -80,9 +80,9 @@ export const EN = {
 
     projects: [
       {
-        title: 'Zylogi — TMS Platform',
+        title: 'Floreiamô — Plant & Macramé Store',
         description:
-          'End-to-end TMS for freight carriers: SEFAZ integrations for CT-e, CTRC and NF-e issuance, fleet control, accounts payable/receivable and role-based permissions, plus a driver PWA and a native app.',
+          'E-commerce for a plant and macramé shop in Fortaleza: product catalog, cart, customer feedback and a WhatsApp-first checkout flow, built with Next.js, Prisma and PostgreSQL.',
       },
       {
         title: 'Resume Template',

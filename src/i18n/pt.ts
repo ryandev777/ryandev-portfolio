@@ -12,7 +12,7 @@ export const PT = {
     role: 'Desenvolvedor Full Stack (Node.js | TypeScript)',
 
     titleLine1: 'Eu construo sistemas',
-    titleGradient: 'que performam',
+    titleGradient: ' que performam',
     titleLine2Suffix: 'sob',
     titleLine3: 'carga real.',
 
@@ -21,6 +21,7 @@ export const PT = {
 
     viewWork: 'Ver meus projetos',
     contact: 'Entre em contato',
+    downloadCv: 'Baixar currículo',
   },
 
   about: {
@@ -71,16 +72,15 @@ export const PT = {
     viewAll: 'Ver todos os projetos',
 
     liveDemo: 'Ver projeto',
-    sourceCode: 'Código-fonte',
 
     moreProjects: 'Mais projetos em breve',
     codeDesign: 'Código × Sistemas',
 
     projects: [
       {
-        title: 'Zylogi — Plataforma TMS',
+        title: 'Floreiamô — Loja de Plantas & Macramês',
         description:
-          'TMS completo para transportadoras: integrações com a SEFAZ para emissão de CTe, CTRC e NF-e, controle de frota, contas a pagar/receber e permissões por papel, além de um PWA para motoristas e um app nativo.',
+          'E-commerce para uma loja de plantas e macramês em Fortaleza: catálogo de produtos, carrinho, feedbacks de clientes e um fluxo de compra via WhatsApp, construído com Next.js, Prisma e PostgreSQL.',
       },
       {
         title: 'Resume Template',
