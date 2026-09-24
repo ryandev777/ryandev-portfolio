@@ -140,6 +140,21 @@ export function Hero() {
             >
               {translations.hero.contact}
             </a>
+
+            <a
+              href="/cv/Ryan-Oliveira-CV.pdf"
+              download
+              className="hero-cv-button flex items-center gap-3 px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300"
+            >
+              <span aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+              </span>
+              {translations.hero.downloadCv}
+            </a>
           </div>
         </div>
 
@@ -174,21 +189,23 @@ export function Hero() {
           <span className="hero-particle hero-particle-blue hero-particle-4 pointer-events-none absolute bottom-[39%] right-[6%] z-[25]" aria-hidden="true" />
           <span className="hero-micro-particle pointer-events-none absolute left-[43%] top-[5%] z-[25]" aria-hidden="true" />
 
-          <div className="hero-system-panel absolute left-1/2 top-1/2 z-[30]">
-            <div className="hero-system-panel-inner absolute inset-0 z-[10]">
-              <span className="hero-system-metric font-mono">99.98%</span>
-              <span className="hero-system-label font-mono">Uptime</span>
-              <svg className="hero-system-graph" viewBox="0 0 220 70" preserveAspectRatio="none" aria-hidden="true">
-                <polyline
-                  points="0,52 20,44 40,48 60,30 80,36 100,20 120,26 140,14 160,22 180,10 200,18 220,8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span className="hero-system-caption font-mono">latency · throughput · scale</span>
+          <div className="hero-video-panel absolute left-1/2 top-1/2 z-[30]">
+            <div className="hero-video-frame absolute inset-0 z-[10]">
+              <video
+                className="hero-video"
+                src="/images/hero/orsted.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                disablePictureInPicture
+                disableRemotePlayback
+                controls={false}
+                controlsList="nodownload noplaybackrate nofullscreen"
+                tabIndex={-1}
+                aria-hidden="true"
+                onContextMenu={(event) => event.preventDefault()}
+              />
             </div>
           </div>
         </div>
