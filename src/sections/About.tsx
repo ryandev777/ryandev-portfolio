@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   gsap,
   ScrollTrigger,
@@ -202,16 +203,14 @@ export function About() {
             <span className="about-center-halo about-center-halo--purple" aria-hidden="true" />
             <span className="about-center-halo about-center-halo--blue" aria-hidden="true" />
 
-            <div className="about-center-orbit" aria-hidden="true">
-              <span className="about-center-orbit__ring" />
-              <span className="about-center-orbit__ring about-center-orbit__ring--two" />
-              <span className="about-center-orbit__orb about-center-orbit__orb--purple" />
-              <span className="about-center-orbit__orb about-center-orbit__orb--blue" />
-            </div>
-
-            <div className="about-center-core relative z-10" aria-hidden="true">
-              <span className="about-center-core__inner" />
-              <span className="about-center-core__shine" />
+            <div className="about-workspace-frame relative z-10">
+              <Image
+                src="/images/about/workspace.png"
+                alt="Illustration of a developer's workspace"
+                width={800}
+                height={480}
+                className="about-workspace-image"
+              />
             </div>
           </div>
 
