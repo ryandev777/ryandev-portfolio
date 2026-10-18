@@ -5,6 +5,7 @@ import { gsap, ScrollTrigger } from "@/lib/scrollAnimations";
 import { PageReveal } from "@/components/PageReveal";
 import { Navbar } from "@/components/Navbar";
 import { ScrollArrow } from "@/components/ScrollArrow";
+import { GhostCompanion } from "@/components/GhostCompanion";
 import { Hero } from "@/sections/Hero";
 import { About } from "@/sections/About";
 import { Work } from "@/sections/Work";
@@ -65,6 +66,8 @@ export function SiteShell() {
         <Contact />
         <ScrollArrow />
       </main>
+
+      <GhostCompanion />
     </>
   );
 }

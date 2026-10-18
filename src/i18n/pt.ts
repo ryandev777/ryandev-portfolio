@@ -17,11 +17,13 @@ export const PT = {
     titleLine3: 'carga real.',
 
     description:
-      'Sou o Ryan, um Desenvolvedor Full Stack focado em Node.js e TypeScript, construindo arquiteturas de backend e sistemas que se mantêm confiáveis sob carga real.',
+      'Sou o Ryan, desenvolvedor Full Stack em Fortaleza. Em três meses fui de estagiário a responsável pelo TI da Arca Transportes, onde arquitetei integrações fiscais com a SEFAZ e um TMS em produção com NestJS e React.',
+
+    availability: 'Disponível para novas oportunidades',
+    stackLabel: 'Stack principal',
 
     viewWork: 'Ver meus projetos',
     contact: 'Entre em contato',
-    downloadCv: 'Baixar currículo',
   },
 
   about: {
@@ -35,7 +37,7 @@ export const PT = {
     whoIAm: 'Quem sou eu',
 
     intro:
-      'Sou o Ryan, um Desenvolvedor Full Stack que saiu de Jovem Aprendiz para responsável pelo setor de TI de uma empresa em três meses — hoje projeto arquiteturas confiáveis e desenrolo regras de negócio complexas.',
+      'Sou o Ryan, um Desenvolvedor Júnior Full Stack que saiu de Estagiário para responsável pelo setor de TI de uma empresa em três meses — hoje projeto arquiteturas confiáveis e desenrolo regras de negócio complexas.',
 
     codeDesign: 'Código × Sistemas',
 
@@ -50,12 +52,12 @@ export const PT = {
     buildingWithIntention: 'Construindo para performance',
 
     stats: {
-      coffees: 'Cafés consumidos',
-      projects: 'Projetos concluídos',
+      promotion: 'Meses de estagiário a responsável pelo TI',
+      fiscal: 'Documentos fiscais integrados à SEFAZ',
       tables: 'Tabelas relacionais modeladas',
     },
 
-    basedIn: 'Baseada no Brasil',
+    basedIn: 'Fortaleza, CE — Brasil',
 
     available: 'Disponível para oportunidades',
   },
@@ -86,6 +88,11 @@ export const PT = {
         title: 'Resume Template',
         description:
           'Um modelo de currículo em LaTeX transformado em gerador de currículo web gratuito — sem cadastro, sem envio para servidor, tudo roda no navegador, feito para ser lido corretamente por sistemas ATS.',
+      },
+      {
+        title: 'BarberManeger',
+        description:
+          'PWA de agendamento e cadastro de serviços para barbearias, com login Google e área administrativa para os barbeiros.',
       },
     ],
   },
@@ -145,27 +152,41 @@ export const PT = {
   experience: {
     label: '04 — Experiência',
 
-    titleLine1: 'Onde',
-    titleLine2: 'já',
-    titleLine3: 'trabalhei.',
+    titleLine1: 'Minha',
+    titleLine2: 'trajetória',
+    titleLine3: 'até aqui.',
 
     intro:
-      'Experiência prática construindo sistemas escaláveis, integrando APIs tributárias governamentais e liderando o setor de TI de uma empresa.',
+      'Experiência prática construindo sistemas em produção, integrando APIs tributárias governamentais e liderando o setor de TI de uma empresa e atendendo clientes como freelancer — enquanto curso Engenharia de Software.',
 
     jobs: [
       {
         meta: 'ATUAL · ARCA TRANSPORTES',
-        role: 'Analista de Desenvolvimento e Infraestrutura de TI',
+        role: 'Desenvolvedor Júnior Full Stack',
         company: 'Arca Transportes · Fortaleza, CE',
         description:
           'Responsabilidade técnica pelo setor de TI, liderando o desenvolvimento de software e a gestão da infraestrutura. Arquitetei integrações com a SEFAZ para emissão de CTe, CTRC e NF-e aplicando Domain-Driven Design, e desenvolvi um TMS completo para coletas, entregas e faturamento com NestJS e React, além de um PWA para motoristas e a modelagem de um banco com mais de 100 tabelas relacionais.',
       },
       {
+        meta: 'ATUAL · FREELANCER',
+        role: 'Desenvolvedor Full Stack Freelancer',
+        company: 'Projetos independentes · Remoto',
+        description:
+          'Em paralelo, atuo como freelancer criando sites e sistemas sob medida para pequenos negócios — de e-commerce a agendamento online — buscando me desenvolver de maneira técnica e empreendedora: do levantamento de requisitos com o cliente ao deploy em produção.',
+      },
+      {
         meta: 'ABR 2025 — JUN 2025',
-        role: 'Jovem Aprendiz em Desenvolvimento Web',
+        role: 'Estagiário em Desenvolvimento Web',
         company: 'Arca Transportes · Fortaleza, CE',
         description:
           'Iniciei com foco em aprendizado prático de desenvolvimento web e suporte a sistemas existentes, com efetivação antecipada para a responsabilidade técnica de TI. Desenvolvi um PWA para motoristas focado no registro de ocorrências de coletas/entregas e geolocalização.',
+      },
+      {
+        meta: '2025 — 2028 · EM ANDAMENTO',
+        role: 'Bacharelado em Engenharia de Software',
+        company: 'Uniateneu · Fortaleza, CE',
+        description:
+          'Graduação em andamento que complementa a prática diária com fundamentos de engenharia de software, estruturas de dados e arquitetura de sistemas.',
       },
     ],
 
@@ -204,7 +225,33 @@ export const PT = {
     availability: 'Disponível para oportunidades',
     specialization: 'Desenvolvimento Full Stack (Node.js | TypeScript)',
 
-    bottom: 'Obrigada pela visita.',
+    bottom: 'Obrigado pela visita.',
+  },
+
+  companion: {
+    label: 'Dicas de navegação',
+    show: 'Mostrar dica',
+    hide: 'Esconder dica',
+    about: {
+      text: 'Oi! Sou o fantasminha do Ryan. Que tal ver os projetos que ele já colocou no ar?',
+      cta: 'Ver projetos',
+    },
+    work: {
+      text: 'Todos esses projetos estão no ar. Clica em “Ver projeto” pra testar!',
+      cta: 'Ver a stack',
+    },
+    skills: {
+      text: 'Quer saber onde ele usa tudo isso no dia a dia?',
+      cta: 'Ver experiência',
+    },
+    experience: {
+      text: 'De estagiário a responsável pelo TI em três meses. Bora conversar?',
+      cta: 'Falar com o Ryan',
+    },
+    contact: {
+      text: 'É só escolher: LinkedIn, GitHub ou e-mail. Obrigado pela visita!',
+      cta: 'Voltar ao topo',
+    },
   },
 
   common: {

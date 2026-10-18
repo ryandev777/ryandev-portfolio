@@ -4,10 +4,13 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 
 export const metadata: Metadata = {
-  title: "Portfolio Ryan",
-  description: "Ryan — Full Stack Developer (Node.js | TypeScript) portfolio",
-  icons: {
-    icon: "/favicon.ico",
+  title: "Ryan Oliveira — Full Stack Developer",
+  description:
+    "Full Stack Developer (Node.js | TypeScript) in Fortaleza, Brazil. Production TMS, SEFAZ tax integrations and backend architecture with NestJS, React and PostgreSQL.",
+  openGraph: {
+    title: "Ryan Oliveira — Full Stack Developer",
+    description: "Node.js · TypeScript · NestJS · React · PostgreSQL. Building systems that perform under real-world load.",
+    type: "website",
   },
 };
 

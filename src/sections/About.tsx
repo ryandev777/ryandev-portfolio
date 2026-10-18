@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import {
   gsap,
   ScrollTrigger,
@@ -13,9 +12,9 @@ import {
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const stats = [
-  { value: 300, key: "coffees" as const },
-  { value: 5, key: "projects" as const },
-  { value: 100, key: "tables" as const },
+  { value: 3, key: "promotion" as const, plus: false },
+  { value: 3, key: "fiscal" as const, plus: false },
+  { value: 100, key: "tables" as const, plus: true },
 ];
 
 export function About() {
@@ -55,9 +54,6 @@ export function About() {
 
       const bodyText = Array.from(section.querySelectorAll<HTMLElement>(".about-body-text"));
       if (bodyText.length) revealGroup(bodyText, { y: 20, duration: 0.65, stagger: 0.08, start: "top 88%" });
-
-      const orbGlow = section.querySelector<HTMLElement>(".about-center-halo--purple");
-      if (orbGlow) subtleParallax(orbGlow, { y: -45, start: "top bottom", end: "bottom top" });
 
       const orbitDots = Array.from(section.querySelectorAll<HTMLElement>(".about-axis-node"));
       orbitDots.forEach((dot, index) => {
@@ -161,7 +157,7 @@ export function About() {
           </div>
         </header>
 
-        <div className="about-main-grid relative mt-14 grid grid-cols-1 gap-12 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_300px_minmax(0,1fr)] lg:items-center lg:gap-10">
+        <div className="about-main-grid relative mt-14 grid grid-cols-1 gap-12 lg:mt-16 lg:grid-cols-2 lg:items-center lg:gap-24">
           <div className="about-center-axis pointer-events-none absolute left-1/2 top-1/2 hidden h-[430px] -translate-x-1/2 -translate-y-1/2 lg:block" aria-hidden="true">
             <span className="about-axis-line" />
             <span className="about-axis-node about-axis-node--top" />
@@ -196,21 +192,6 @@ export function About() {
                   {translations.about.codeDesign}
                 </span>
               </div>
-            </div>
-          </div>
-
-          <div className="about-orb-container relative flex h-[300px] w-full items-center justify-center sm:h-[340px]">
-            <span className="about-center-halo about-center-halo--purple" aria-hidden="true" />
-            <span className="about-center-halo about-center-halo--blue" aria-hidden="true" />
-
-            <div className="about-workspace-frame relative z-10">
-              <Image
-                src="/images/about/workspace.png"
-                alt="Illustration of a developer's workspace"
-                width={800}
-                height={480}
-                className="about-workspace-image"
-              />
             </div>
           </div>
 
@@ -257,9 +238,11 @@ export function About() {
                   <span className="about-stat-number text-4xl font-semibold leading-none tracking-[-0.055em] transition-all duration-300 group-hover:-translate-y-0.5 sm:text-5xl">
                     {animatedStats[index]}
                   </span>
-                  <span className="about-stat-plus relative -top-1 ml-1 text-base font-semibold leading-none sm:-top-1.5 sm:text-lg">
-                    +
-                  </span>
+                  {stat.plus && (
+                    <span className="about-stat-plus relative -top-1 ml-1 text-base font-semibold leading-none sm:-top-1.5 sm:text-lg">
+                      +
+                    </span>
+                  )}
                 </div>
 
                 <span className="about-stat-label mt-3 block font-mono text-[8px] font-medium uppercase tracking-[0.16em] sm:text-[9px]">
@@ -288,13 +271,13 @@ export function About() {
         <svg className="section-wave__svg" viewBox="0 0 1440 170" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="aboutWorkBackGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.060" />
+              <stop offset="0%" stopColor="#6B8F4E" stopOpacity="0.060" />
               <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.028" />
-              <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.060" />
+              <stop offset="100%" stopColor="#6B8F4E" stopOpacity="0.060" />
             </linearGradient>
             <linearGradient id="aboutWorkMiddleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.045" />
-              <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.020" />
+              <stop offset="50%" stopColor="#6B8F4E" stopOpacity="0.020" />
               <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.045" />
             </linearGradient>
             <filter id="aboutWorkWaveGlow" x="-20%" y="-60%" width="140%" height="220%">

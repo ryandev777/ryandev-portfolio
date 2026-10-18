@@ -6,7 +6,9 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 const jobTags = [
   ["NestJS", "React", "TypeScript", "TypeORM", "PostgreSQL", "DDD"],
+  ["Next.js", "Prisma", "Supabase", "PostgreSQL", "PWA"],
   ["JavaScript", "HTML", "CSS", "PWA"],
+  [],
 ];
 
 export function Experience() {
@@ -190,11 +192,13 @@ export function Experience() {
                 <p className="experience-company">{job.company}</p>
                 <p>{job.description}</p>
 
-                <div className="experience-tags">
-                  {jobTags[index].map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
+                {jobTags[index].length > 0 && (
+                  <div className="experience-tags">
+                    {jobTags[index].map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           ))}
@@ -211,13 +215,13 @@ export function Experience() {
         <svg viewBox="0 0 1440 170" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="experienceWaveBackGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.055" />
+              <stop offset="0%" stopColor="#6B8F4E" stopOpacity="0.055" />
               <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.025" />
-              <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.055" />
+              <stop offset="100%" stopColor="#6B8F4E" stopOpacity="0.055" />
             </linearGradient>
             <linearGradient id="experienceWaveMiddleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.040" />
-              <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.018" />
+              <stop offset="50%" stopColor="#6B8F4E" stopOpacity="0.018" />
               <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.040" />
             </linearGradient>
             <filter id="experienceWaveGlow3" x="-20%" y="-60%" width="140%" height="220%">

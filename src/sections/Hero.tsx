@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { gsap, ScrollTrigger } from "@/lib/scrollAnimations";
 import { useLanguage } from "@/i18n/LanguageContext";
+
+const Ghost3D = dynamic(() => import("@/components/Ghost3D"), { ssr: false });
+
+const heroStack = ["TypeScript", "Node.js", "NestJS", "React", "Next.js", "PostgreSQL"];
 
 export function Hero() {
   const { translations } = useLanguage();
@@ -100,8 +105,16 @@ export function Hero() {
       <div className="hero-section-purple-light pointer-events-none absolute -bottom-10 left-[12%] z-0 h-[230px] w-[230px]" aria-hidden="true" />
       <div className="hero-section-blue-light pointer-events-none absolute -bottom-12 right-[12%] z-0 h-[240px] w-[240px]" aria-hidden="true" />
 
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:px-8">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-28 lg:grid-cols-2 lg:px-8">
         <div ref={contentRef} className="relative z-30 max-w-2xl">
+          <div className="hero-availability mb-6 inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em]">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="hero-availability-pulse absolute inline-flex h-full w-full rounded-full" />
+              <span className="hero-availability-dot relative inline-flex h-2 w-2 rounded-full" />
+            </span>
+            {translations.hero.availability}
+          </div>
+
           <p className="hero-eyebrow mb-5 font-mono text-sm font-medium uppercase tracking-[0.18em]">
             {translations.hero.role}
           </p>
@@ -140,21 +153,19 @@ export function Hero() {
             >
               {translations.hero.contact}
             </a>
+          </div>
 
-            <a
-              href="/cv/Ryan-Oliveira-CV.pdf"
-              download
-              className="hero-cv-button flex items-center gap-3 px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300"
-            >
-              <span aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 3v12" />
-                  <path d="m7 10 5 5 5-5" />
-                  <path d="M5 21h14" />
-                </svg>
-              </span>
-              {translations.hero.downloadCv}
-            </a>
+          <div className="hero-stack mt-9 border-t pt-5">
+            <span className="hero-stack-label font-mono text-[10px] font-medium uppercase tracking-[0.18em]">
+              {translations.hero.stackLabel}
+            </span>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {heroStack.map((tech) => (
+                <li key={tech} className="hero-stack-item rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.04em]">
+                  {tech}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -189,25 +200,7 @@ export function Hero() {
           <span className="hero-particle hero-particle-blue hero-particle-4 pointer-events-none absolute bottom-[39%] right-[6%] z-[25]" aria-hidden="true" />
           <span className="hero-micro-particle pointer-events-none absolute left-[43%] top-[5%] z-[25]" aria-hidden="true" />
 
-          <div className="hero-video-panel absolute left-1/2 top-1/2 z-[30]">
-            <div className="hero-video-frame absolute inset-0 z-[10]">
-              <video
-                className="hero-video"
-                src="/images/hero/orsted.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                disablePictureInPicture
-                disableRemotePlayback
-                controls={false}
-                controlsList="nodownload noplaybackrate nofullscreen"
-                tabIndex={-1}
-                aria-hidden="true"
-                onContextMenu={(event) => event.preventDefault()}
-              />
-            </div>
-          </div>
+          <Ghost3D className="hero-ghost absolute left-1/2 top-1/2 z-[30]" />
         </div>
       </div>
 
@@ -230,13 +223,13 @@ export function Hero() {
           />
           <defs>
             <linearGradient id="heroBackGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.075" />
+              <stop offset="0%" stopColor="#6B8F4E" stopOpacity="0.075" />
               <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.032" />
-              <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.075" />
+              <stop offset="100%" stopColor="#6B8F4E" stopOpacity="0.075" />
             </linearGradient>
             <linearGradient id="heroMiddleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.060" />
-              <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.025" />
+              <stop offset="50%" stopColor="#6B8F4E" stopOpacity="0.025" />
               <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.060" />
             </linearGradient>
             <filter id="heroWaveGlow" x="-20%" y="-60%" width="140%" height="220%">

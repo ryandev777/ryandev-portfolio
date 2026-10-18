@@ -18,6 +18,13 @@ const projectMeta = [
     image: "/images/work/resume-templates.png",
     liveHref: "https://resume-template-beryl.vercel.app/",
   },
+  {
+    number: "03",
+    tags: ["Next.js", "Prisma", "Supabase", "TypeScript", "PostgreSQL"],
+    image: "/images/work/desktop-barber.png",
+    mobileImage: "/images/work/mobile-barberr.jpg",
+    liveHref: "https://barbermaneger.vercel.app/",
+  },
 ];
 
 export function Work() {
@@ -171,13 +178,32 @@ export function Work() {
                   <span className="work-project-depth-glow work-project-depth-glow--blue" aria-hidden="true" />
 
                   <div className="work-project-image relative z-10 flex min-h-[360px] items-center justify-center p-6 sm:min-h-[430px] sm:p-10 lg:min-h-[500px]">
-                    <Image
-                      src={meta.image}
-                      alt={projectCopy.title}
-                      width={800}
-                      height={500}
-                      className="work-project-real-image"
-                    />
+                    {meta.mobileImage ? (
+                      <div className="relative w-full pb-6 pr-6 sm:pb-8 sm:pr-10">
+                        <Image
+                          src={meta.image}
+                          alt={projectCopy.title}
+                          width={1901}
+                          height={923}
+                          className="work-project-real-image w-full"
+                        />
+                        <Image
+                          src={meta.mobileImage}
+                          alt=""
+                          width={401}
+                          height={707}
+                          className="work-project-real-image absolute bottom-0 right-0 w-[24%]"
+                        />
+                      </div>
+                    ) : (
+                      <Image
+                        src={meta.image}
+                        alt={projectCopy.title}
+                        width={800}
+                        height={500}
+                        className="work-project-real-image"
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -225,7 +251,7 @@ export function Work() {
                 </div>
               </article>
 
-              {index === 0 && <div className="work-project-divider my-12 h-px w-full sm:my-16 lg:my-20" aria-hidden="true" />}
+              {index < translations.work.projects.length - 1 && <div className="work-project-divider my-12 h-px w-full sm:my-16 lg:my-20" aria-hidden="true" />}
             </div>
           );
         })}
@@ -240,13 +266,13 @@ export function Work() {
         <svg className="section-wave__svg" viewBox="0 0 1440 170" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="skillsBackGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.055" />
+              <stop offset="0%" stopColor="#6B8F4E" stopOpacity="0.055" />
               <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.025" />
-              <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.055" />
+              <stop offset="100%" stopColor="#6B8F4E" stopOpacity="0.055" />
             </linearGradient>
             <linearGradient id="skillsMiddleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.040" />
-              <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.018" />
+              <stop offset="50%" stopColor="#6B8F4E" stopOpacity="0.018" />
               <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.040" />
             </linearGradient>
             <filter id="skillsWaveGlow" x="-20%" y="-60%" width="140%" height="220%">
