@@ -1,16 +1,26 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { gsap, ScrollTrigger } from "@/lib/scrollAnimations";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const Ghost3D = dynamic(() => import("@/components/Ghost3D"), { ssr: false });
 
+// Matches the CSS breakpoint below which the hero visual is hidden, so three.js never loads on small screens.
+const DESKTOP_QUERY = "(min-width: 1110px)";
+
+function subscribeToDesktop(onChange: () => void) {
+  const media = window.matchMedia(DESKTOP_QUERY);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
 const heroStack = ["TypeScript", "Node.js", "NestJS", "React", "Next.js", "PostgreSQL"];
 
 export function Hero() {
   const { translations } = useLanguage();
+  const isDesktop = useSyncExternalStore(subscribeToDesktop, () => window.matchMedia(DESKTOP_QUERY).matches, () => false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -200,7 +210,7 @@ export function Hero() {
           <span className="hero-particle hero-particle-blue hero-particle-4 pointer-events-none absolute bottom-[39%] right-[6%] z-[25]" aria-hidden="true" />
           <span className="hero-micro-particle pointer-events-none absolute left-[43%] top-[5%] z-[25]" aria-hidden="true" />
 
-          <Ghost3D className="hero-ghost absolute left-1/2 top-1/2 z-[30]" />
+          {isDesktop && <Ghost3D className="hero-ghost absolute left-1/2 top-1/2 z-[30]" />}
         </div>
       </div>
 

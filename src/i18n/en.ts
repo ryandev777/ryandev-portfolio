@@ -217,7 +217,10 @@ export const EN = {
     email: {
       label: 'Direct',
       description: "Have something in mind? Let's start a conversation.",
-      ariaLabel: 'Send an email',
+      openGmail: 'Open in Gmail',
+      copy: 'Copy email',
+      copied: 'Copied!',
+      subject: 'Reaching out from your portfolio',
     },
 
     availability: 'Open to opportunities',

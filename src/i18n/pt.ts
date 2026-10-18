@@ -219,7 +219,10 @@ export const PT = {
     email: {
       label: 'Direto',
       description: 'Tem algo em mente? Vamos começar uma conversa.',
-      ariaLabel: 'Enviar um e-mail',
+      openGmail: 'Abrir no Gmail',
+      copy: 'Copiar e-mail',
+      copied: 'Copiado!',
+      subject: 'Contato pelo portfólio',
     },
 
     availability: 'Disponível para oportunidades',

@@ -12,6 +12,11 @@ export const metadata: Metadata = {
     description: "Node.js · TypeScript · NestJS · React · PostgreSQL. Building systems that perform under real-world load.",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ryan Oliveira — Full Stack Developer",
+    description: "Node.js · TypeScript · NestJS · React · PostgreSQL. Building systems that perform under real-world load.",
+  },
 };
 
 export default function RootLayout({

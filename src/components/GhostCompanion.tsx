@@ -24,6 +24,7 @@ export function GhostCompanion() {
   const [section, setSection] = useState<SectionId>("home");
   const [sectionChanges, setSectionChanges] = useState(0);
   const [bubbleOpen, setBubbleOpen] = useState(true);
+  const [hasActivated, setHasActivated] = useState(false);
 
   useEffect(() => {
     const elements = SECTIONS.map((id) => document.getElementById(id)).filter((element): element is HTMLElement => !!element);
@@ -36,6 +37,8 @@ export function GhostCompanion() {
 
         setSection(entry.target.id as SectionId);
         setSectionChanges((count) => count + 1);
+        // Defer loading three.js until the visitor actually scrolls past the hero.
+        if (entry.target.id !== "home") setHasActivated(true);
       },
       { rootMargin: "-50% 0px -50% 0px" },
     );
@@ -57,7 +60,17 @@ export function GhostCompanion() {
         aria-label={bubbleOpen ? translations.companion.hide : translations.companion.show}
         tabIndex={active ? 0 : -1}
       >
-        <Ghost3D className="h-full w-full" showChips={false} cameraDistance={4.1} cameraHeight={-0.1} externalHop={sectionChanges} paused={!active} greet={false} />
+        {hasActivated && (
+          <Ghost3D
+            className="h-full w-full"
+            showChips={false}
+            cameraDistance={4.1}
+            cameraHeight={-0.1}
+            externalHop={sectionChanges}
+            paused={!active}
+            greet={false}
+          />
+        )}
       </button>
 
       {tip && target && bubbleOpen && (

@@ -35,13 +35,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("language");
+    let saved: string | null = null;
 
-    if (saved === "en" || saved === "pt") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate persisted preference once on mount
-      setLanguageState(saved);
+    try {
+      saved = window.localStorage.getItem("language");
+    } catch {
+      // ignore storage errors (private mode, etc.)
     }
+
+    // First visit: follow the browser language so Brazilian visitors land on Portuguese.
+    const initial: Language = saved === "en" || saved === "pt" ? saved : navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate persisted or browser preference once on mount
+    setLanguageState(initial);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+  }, [language]);
 
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);

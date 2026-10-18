@@ -1,9 +1,29 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
+
+const EMAIL = "joaoryanoliveira2005@gmail.com";
 
 export function Contact() {
   const { translations } = useLanguage();
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+    } catch {
+      // Clipboard can be blocked (insecure context, permissions): fall back to the mail client.
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
 
   return (
     <section id="contact" className="contact-section relative overflow-hidden py-24 sm:py-0 lg:py-28">
@@ -83,11 +103,7 @@ export function Contact() {
             </div>
           </a>
 
-          <a
-            href="mailto:joaoryanoliveira2005@gmail.com"
-            className="contact-link group"
-            aria-label={translations.contact.email.ariaLabel}
-          >
+          <div className="contact-link contact-link--email group">
             <div className="contact-link-top">
               <span className="contact-link-icon contact-link-icon--purple">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -95,15 +111,33 @@ export function Contact() {
                   <path d="m3 7 9 6 9-6" />
                 </svg>
               </span>
-              <span className="contact-link-arrow" aria-hidden="true">↗</span>
             </div>
 
             <div className="contact-link-content">
               <span className="contact-link-label">{translations.contact.email.label}</span>
               <span className="contact-link-title">Email</span>
               <p className="contact-link-description">{translations.contact.email.description}</p>
+              <span className="contact-email-address">{EMAIL}</span>
             </div>
-          </a>
+
+            <div className="contact-email-actions">
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(translations.contact.email.subject)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-email-action contact-email-action--primary"
+              >
+                {translations.contact.email.openGmail}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" onClick={copyEmail} className="contact-email-action">
+                {copied ? translations.contact.email.copied : translations.contact.email.copy}
+              </button>
+              <span className="sr-only" role="status">
+                {copied ? translations.contact.email.copied : ""}
+              </span>
+            </div>
+          </div>
         </div>
 
         <div className="contact-availability contact-reveal mt-10 flex flex-wrap items-center gap-x-3 gap-y-2">
